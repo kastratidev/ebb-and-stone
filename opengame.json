@@ -1,0 +1,9 @@
+{
+  "title": "Ebb & Stone",
+  "tagline": "Every step turns the tide.",
+  "description": "A turn-based puzzle about tides, stones and lighthouses. Every move you make turns the tide one notch: low tiles flood, sandbars wash away, and stones you push into the sea sink and raise the ground. Time your steps, build your own way across and reach the lighthouse. 11 handmade levels, each one proven solvable by a solver, with par moves to beat. Undo and restart any time.",
+  "genre": "auto",
+  "kind": "game",
+  "controls": ["keyboard", "mouse"],
+  "players": "single"
+}

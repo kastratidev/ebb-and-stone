@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ebb &amp; Stone</title>
+  <meta name="description" content="Every step turns the tide. A small turn-based puzzle game about tides, stones and lighthouses." />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="vignette"></div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="dial-card">
+        <div class="dial-label">TIDE</div>
+        <div id="dial" aria-label="tide cycle"></div>
+        <div id="dial-text" class="dial-text"></div>
+      </div>
+      <div class="title-card">
+        <div id="hud-chapter" class="hud-chapter"></div>
+        <div id="hud-name" class="hud-name"></div>
+      </div>
+      <div class="moves-card">
+        <div class="moves"><span id="hud-moves">0</span><span class="par">/ par <span id="hud-par">0</span></span></div>
+        <div class="buttons">
+          <button id="btn-undo" title="Undo (Z)">Undo</button>
+          <button id="btn-restart" title="Restart (R)">Restart</button>
+          <button id="btn-menu" title="Levels (Esc)">Levels</button>
+          <button id="btn-mute" title="Sound (M)">Sound on</button>
+        </div>
+      </div>
+    </div>
+    <div id="hint" class="hint"></div>
+    <div class="keys">Arrows/WASD move &nbsp;·&nbsp; Space wait &nbsp;·&nbsp; Z undo &nbsp;·&nbsp; R restart &nbsp;·&nbsp; click a tile next to you</div>
+  </div>
+
+  <!-- Status banners -->
+  <div id="banner" class="banner hidden"></div>
+
+  <!-- Title screen -->
+  <div id="title" class="screen">
+    <div class="title-inner">
+      <h1>EBB &amp; STONE</h1>
+      <p class="tagline">Every step turns the tide.</p>
+      <button id="btn-play" class="big">Play</button>
+      <button id="btn-levels" class="ghost">Choose level</button>
+      <p class="small">A turn-based puzzle about tides, stones and lighthouses.<br />Best with sound.</p>
+    </div>
+  </div>
+
+  <!-- Level select -->
+  <div id="select" class="screen hidden">
+    <div class="select-inner">
+      <h2>Lighthouses</h2>
+      <div id="level-grid" class="level-grid"></div>
+      <button id="btn-back" class="ghost">Back</button>
+    </div>
+  </div>
+
+  <!-- Win panel -->
+  <div id="win" class="screen hidden">
+    <div class="win-inner">
+      <div class="win-title">Lighthouse reached</div>
+      <div id="win-text" class="win-text"></div>
+      <div id="win-stars" class="win-stars"></div>
+      <button id="btn-next" class="big">Next</button>
+      <button id="btn-replay" class="ghost">Replay</button>
+    </div>
+  </div>
+
+  <!-- End -->
+  <div id="end" class="screen hidden">
+    <div class="win-inner">
+      <div class="win-title">Every light is burning</div>
+      <p class="win-text" id="end-text"></p>
+      <p class="small credits">
+        Ebb &amp; Stone was designed, coded and tested with AI: Claude (Anthropic) through Claude Code.<br />
+        Every level is proven solvable by a solver; par is the shortest solution.<br />
+        All graphics are built from code (three.js), all sound is synthesized live in your browser.
+      </p>
+      <button id="btn-end-levels" class="big">Levels</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
